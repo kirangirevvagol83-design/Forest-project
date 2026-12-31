@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SaveForest Website</title>
+
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Bootstrap Icons -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+<style>
+
+/* GENERAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #eaf5ed;
+}
+
+/* NAVBAR */
+
+.navbar {
+    background: rgb(47, 167, 51);
+    padding: 15px 0;
+}
+
+.navbar-brand {
+    color: white !important;
+    font-size: 27px;
+    font-weight: bold;
+}
+
+.nav-link {
+    color: white !important;
+    font-size: 16px;
+    margin-left: 15px;
+    transition: .3s;
+}
+
+.nav-link:hover {
+    color: #e68eb7 !important;
+}
+
+.menu {
+    font-size: 28px;
+    color: white;
+    cursor: pointer;
+    background: transparent;
+    border: none;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    background-color: #164b2e;
+    position: fixed;
+    top: 0;
+    left: -250px;
+    transition: 0.4s;
+    z-index: 2000;
+    padding-top: 15px;
+}
+
+.sidebar a {
+    color: white;
+    text-decoration: none;
+    display: block;
+    padding: 15px;
+}
+
+.sidebar a:hover {
+    background-color: #249b4c;
+    border-radius: 10px;
+}
+
+.close {
+    color: white;
+    display: block;
+    font-size: 22px;
+    text-align: right;
+    padding: 10px 20px;
+    cursor: pointer;
+}
+
+/* LOGIN BUTTON */
+
+.login {
+    color: white;
+    text-decoration: none;
+    margin-left: 15px;
+    padding: 8px 18px;
+    background: #7e2428;
+    border-radius: 20px;
+}
+
+.login:hover {
+    background: #0e6b32;
+    color: white;
+}
+
+/* HERO SECTION */
+
+.hero {
+    min-height: 90vh;
+
+    background:
+    linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.55)),
+    url("https://images.unsplash.com/photo-1448375240586-882707db888b?w=1600")
+    center/cover no-repeat;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+    color: white;
+    padding: 30px 15px;
+}
+
+.hero-content {
+    max-width: 850px;
+    animation: fadeIn 1.5s ease;
+}
+
+.hero h1 {
+    font-size: 65px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: #75e69a;
+}
+
+.hero p {
+    font-size: 21px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.hero-btn {
+    background: #249b4c;
+    color: white;
+    padding: 14px 35px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: .3s;
+    display: inline-block;
+}
+
+.hero-btn:hover {
+    background: #12672f;
+    color: white;
+    transform: translateY(-4px);
+}
+
+/* INFORMATION BOXES */
+
+.info-section {
+    padding: 60px 15px;
+    text-align: center;
+}
+
+
+.box {
+    background-color: white;
+    padding: 25px;
+    width: 100%;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,.1);
+    transition: 0.5s;
+    height: 100%;
+}
+
+.box:hover {
+    transform: translateY(-10px);
+}
+
+.box h2 {
+    color: darkgreen;
+}
+
+.box button {
+    background-color: #249b4c;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    margin: 5px;
+}
+
+.box button:hover {
+    background-color: #164b2e;
+}
+
+.extra {
+    display: none;
+    margin-top: 15px;
+}
+
+/* ABOUT SECTION */
+
+.about-section {
+    padding: 80px 15px;
+    background: white;
+}
+
+.about-img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+.about-section h2 {
+    color: #185c35;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+/* IMPORTANCE SECTION */
+
+.importance-section {
+    padding: 70px 15px;
+    text-align: center;
+}
+
+.importance-section h2 {
+    color: #185c35;
+    font-weight: bold;
+}
+
+.importance-card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    height: 100%;
+    box-shadow: 0 4px 12px rgba(0,0,0,.1);
+}
+
+/* WILDLIFE SECTION */
+
+.wildlife-section {
+    padding: 70px 15px;
+    background: white;
+    text-align: center;
+}
+
+.wildlife-img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+/* STATISTICS */
+
+.stats {
+    background: #164b2e;
+    color: white;
+    padding: 60px 15px;
+    text-align: center;
+}
+
+.stats h2 {
+    font-size: 40px;
+    color: #8ee6a4;
+    font-weight: bold;
+}
+
+/* FOOTER */
+
+footer {
+    background: #0b2918;
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+}
+
+footer p {
+    margin: 8px 0;
+}
+
+footer a {
+    color: #8ee6a4;
+    text-decoration: none;
+    margin: 10px;
+}
+
+footer a:hover {
+    color: white;
+}
+
+/* ANIMATION */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px) {
+
+    .hero {
+        min-height: 75vh;
+    }
+
+    .hero h1 {
+        font-size: 40px;
+    }
+
+    .hero p {
+        font-size: 17px;
+    }
+
+    .about-img {
+        height: 250px;
+    }
+
+    /* .f2 {
+        display: inline-block;
+        margin: 15px 0;
+    } */
+
+    .navbar-brand {
+        font-size: 22px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar" id="sidebar">
+
+    <i class="bi bi-x-lg close"
+       onclick="CloseMenu()"></i>
+
+    <a href="profile.html">
+        <i class="bi bi-person p-2"></i> Profile
+    </a>
+
+    <a href="privacy.html">
+        <i class="bi bi-lock p-2"></i> Privacy
+    </a>
+
+    <a href="settings.html">
+        <i class="bi bi-gear p-2"></i> Settings
+    </a>
+
+    <a href="f2.html">
+        <i class="bi bi-box-arrow-right p-2"></i> Log out
+    </a>
+
+</div>
+
+<!-- NAVBAR -->
+
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+
+<div class="container">
+
+    <button class="menu" onclick="OpenMenu()"
+            aria-label="Open menu">
+        <i class="bi bi-list"></i>
+    </button>
+
+    <a class="navbar-brand ms-3" href="#home">
+        <i class="bi bi-tree-fill"></i> SaveForest
+    </a>
+
+    <button class="navbar-toggler" type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#navbarMenu"
+        aria-controls="navbarMenu"
+        aria-expanded="false"
+        aria-label="Toggle navigation">
+
+        <span class="navbar-toggler-icon"></span>
+
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarMenu">
+
+        <ul class="navbar-nav ms-auto">
+
+            <li class="nav-item">
+                <a class="nav-link" href="#home">Home</a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" href="#about">About</a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" href="#importance">Importance</a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" href="#wildlife">Wildlife</a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" href="#contact">Contact</a>
+            </li>
+
+        </ul>
+
+        <a href="login.html" class="login">
+            <i class="bi bi-person-circle"></i> Login
+        </a>
+
+    </div>
+
+</div>
+</nav>
+
+<!-- HOME HERO -->
+
+<section class="hero" id="home">
+
+<div class="hero-content">
+
+    <h1>
+        Save <span>Forest</span>, Save Life
+    </h1>
+
+    <p>
+        Forests are the lungs of our planet.
+        Protect trees, preserve wildlife and create
+        a greener future for the next generation.
+    </p>
+
+    <a href="mission.html" class="hero-btn">
+        Explore Our Mission
+        <i class="bi bi-arrow-right"></i>
+    </a>
+
+</div>
+</section>
+
+<!-- INFORMATION BOXES -->
+
+<section class="info-section" id="importance">
+
+<div class="container">
+
+    <h2 class="mb-4">Protect Our Environment 🌍</h2>
+
+    <div class="row g-4">
+
+        <!-- SAVE TREES -->
+
+        <div class="col-md-4">
+
+            <div class="box">
+
+                <h2>Save Trees 🌳</h2>
+
+                <p>Plant more trees and protect forests.</p>
+
+                <div class="extra">
+                    <p>Plant more trees.</p>
+                    <p>Stop unnecessary deforestation.</p>
+                    <p>Protect green environments.</p>
+                </div>
+
+                <button onclick="showMore(0)">More</button>
+                <button onclick="showLess(0)">Less</button>
+
+            </div>
+        </div>
+
+        <!-- SAVE EARTH -->
+
+        <div class="col-md-4">
+
+            <div class="box">
+
+                <h2>Save Earth 🌍</h2>
+
+                <p>Keep our Earth clean and green.</p>
+
+                <div class="extra">
+                    <p>Save water and electricity.</p>
+                    <p>Reduce plastic waste.</p>
+                    <p>Stop air and water pollution.</p>
+                </div>
+
+                <button onclick="showMore(1)">More</button>
+                <button onclick="showLess(1)">Less</button>
+
+            </div>
+        </div>
+
+        <!-- SAVE WILDLIFE -->
+
+        <div class="col-md-4">
+
+            <div class="box">
+
+                <h2>Save Wildlife 🐘</h2>
+
+                <p>Protect animals and their habitats.</p>
+
+                <div class="extra">
+                    <p>Protect endangered animals.</p>
+                    <p>Stop illegal hunting.</p>
+                    <p>Save animal habitats.</p>
+                </div>
+
+                <button onclick="showMore(2)">More</button>
+                <button onclick="showLess(2)">Less</button>
+
+            </div>
+        </div>
+
+    </div>
+
+</div>
+</section>
+
+<!-- ABOUT SECTION -->
+
+<section class="about-section" id="about">
+
+<div class="container">
+
+    <div class="row align-items-center g-4">
+
+        <div class="col-md-6">
+
+            <img
+            src="https://images.unsplash.com/photo-1448375240586-882707db888b?w=1000"
+            class="about-img"
+            alt="Beautiful green forest">
+
+        </div>
+
+        <div class="col-md-6">
+
+            <h2>About SaveForest</h2>
+
+            <p>
+                SaveForest is an environmental awareness
+                initiative dedicated to protecting forests,
+                trees, wildlife and our beautiful planet.
+            </p>
+
+            <p>
+                Our mission is to encourage people to plant
+                trees, reduce pollution, protect animals
+                and create a cleaner environment.
+            </p>
+
+            <p>
+                Together, we can make our Earth greener
+                and safer for future generations.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+</section>
+
+<!-- IMPORTANCE SECTION -->
+
+<section class="importance-section">
+
+<div class="container">
+
+    <h2 class="mb-4">Importance of Forests 🌲</h2>
+
+    <div class="row g-4">
+
+        <div class="col-md-4">
+
+            <div class="importance-card">
+
+                <h3>🌬️ Clean Air</h3>
+
+                <p>
+                    Forests absorb carbon dioxide and help
+                    maintain the balance of our atmosphere.
+                </p>
+
+            </div>
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="importance-card">
+
+                <h3>💧 Water Protection</h3>
+
+                <p>
+                    Forests help protect watersheds,
+                    maintain soil moisture and reduce erosion.
+                </p>
+
+            </div>
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="importance-card">
+
+                <h3>🌱 Biodiversity</h3>
+
+                <p>
+                    Forests provide homes for many plants,
+                    birds and wildlife species.
+                </p>
+
+            </div>
+        </div>
+
+    </div>
+
+</div>
+</section>
+
+<!-- WILDLIFE SECTION -->
+
+<section class="wildlife-section" id="wildlife">
+
+<div class="container">
+
+    <h2 class="mb-4">Protect Wildlife 🐘</h2>
+
+    <div class="row g-4">
+
+        <div class="col-md-4">
+
+            <img
+            src="https://images.unsplash.com/photo-1557050543-4d5f4e07ef46?w=800"
+            class="wildlife-img"
+            alt="Elephant">
+
+            <h4 class="mt-3">Elephants</h4>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <img
+            src="https://images.unsplash.com/photo-1561731216-c3a4d99437d5?w=800"
+            class="wildlife-img"
+            alt="Tiger">
+
+            <h4 class="mt-3">Wild Animals</h4>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <img
+            src="https://images.unsplash.com/photo-1472396961693-142e6e269027?w=800"
+            class="wildlife-img"
+            alt="Deer in nature">
+
+            <h4 class="mt-3">Forest Animals</h4>
+
+        </div>
+
+    </div>
+
+</div>
+</section>
+
+<!-- STATISTICS -->
+
+<section class="stats">
+
+<div class="container">
+
+    <div class="row g-4">
+
+        <div class="col-md-4">
+
+            <h2 class="counter" data-target="80">0</h2>
+
+            <p>Nature Conservation</p>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <h2 class="counter" data-target="1000">0</h2>
+
+            <p>Trees to Plant</p>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <h2 class="counter" data-target="500">0</h2>
+
+            <p>People to Inspire</p>
+
+        </div>
+
+    </div>
+
+    <p class="small mt-3">
+        Illustrative project goals, not verified achievements.
+    </p>
+
+</div>
+</section>
+
+<!-- FOOTER -->
+
+<footer id="contact">
+
+    <h3>
+        <i class="bi bi-tree-fill"></i> SaveForest
+    </h3>
+
+    <p>Save Trees | Protect Wildlife | Save Earth</p>
+
+    <div class="my-3">
+
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#importance">Importance</a>
+        <a href="#wildlife">Wildlife</a>
+
+    </div>
+
+    <p>
+        © 2026 SaveForest. All Rights Reserved.
+    </p>
+
+</footer>
+
+<!-- BOOTSTRAP JS -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- CUSTOM JAVASCRIPT -->
+
+<script>
+
+// OPEN SIDEBAR
+
+function OpenMenu() {
+
+    document.getElementById("sidebar").style.left = "0";
+
+}
+
+// CLOSE SIDEBAR
+
+function CloseMenu() {
+
+    document.getElementById("sidebar").style.left = "-250px";
+
+}
+
+// CLOSE SIDEBAR WHEN CLICKING OUTSIDE
+
+document.addEventListener("click", function(event) {
+
+    const sidebar = document.getElementById("sidebar");
+
+    const menu = document.querySelector(".menu");
+
+    if (
+        !sidebar.contains(event.target) &&
+        !menu.contains(event.target)
+    ) {
+
+        CloseMenu();
+
+    }
+
+});
+
+// SHOW MORE
+
+function showMore(index) {
+
+    document.getElementsByClassName("extra")[index]
+    .style.display = "block";
+
+}
+
+// SHOW LESS
+
+function showLess(index) {
+
+    document.getElementsByClassName("extra")[index]
+    .style.display = "none";
+
+}
+
+// ANIMATED STATISTICS
+
+const counters = document.querySelectorAll(".counter");
+
+const observer = new IntersectionObserver((entries) => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+            const counter = entry.target;
+
+            const target = Number(counter.dataset.target);
+
+            let current = 0;
+
+            const increment = Math.max(1, Math.ceil(target / 100));
+
+            const timer = setInterval(() => {
+
+                current += increment;
+
+                if (current >= target) {
+
+                    current = target;
+
+                    clearInterval(timer);
+
+                }
+
+                counter.innerText = current + "+";
+
+            }, 20);
+
+            observer.unobserve(counter);
+
+        }
+
+    });
+
+}, { threshold: 0.5 });
+
+counters.forEach(counter => observer.observe(counter));
+
+</script>
+
+</body>
+</html>
